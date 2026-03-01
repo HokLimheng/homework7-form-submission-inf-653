@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+
+  <div class="bg-white rounded-2xl shadow-lg w-full max-w-lg p-8">
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-indigo-700">Student Registration</h1>
+      <p class="text-gray-500 mt-1">Fill in your details to get started</p>
+    </div>
+
+    <!-- Error message -->
+    {{#if error}}
+    <div class="mb-6 bg-red-50 border border-red-300 text-red-700 rounded-lg px-4 py-3 text-sm">
+      {{error}}
+    </div>
+    {{/if}}
+
+    <!-- Registration Form -->
+    <form action="/register" method="POST" enctype="multipart/form-data" class="space-y-5">
+
+      <!-- Full Name -->
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+          Full Name
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value="{{name}}"
+          placeholder="e.g. John Smith"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition"
+        />
+      </div>
+
+      <!-- Email Address -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+          Email Address
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value="{{email}}"
+          placeholder="e.g. john@example.com"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition"
+        />
+      </div>
+
+      <!-- Course Track -->
+      <div>
+        <label for="course" class="block text-sm font-medium text-gray-700 mb-1">
+          Course Track
+        </label>
+        <select
+          id="course"
+          name="course"
+          required
+          class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition"
+        >
+          <option value="" disabled {{#unless course}}selected{{/unless}}>Select a track…</option>
+          <option value="Web Dev"       {{#if (eq course "Web Dev")}}selected{{/if}}>Web Dev</option>
+          <option value="Data Science"  {{#if (eq course "Data Science")}}selected{{/if}}>Data Science</option>
+          <option value="UX Design"     {{#if (eq course "UX Design")}}selected{{/if}}>UX Design</option>
+        </select>
+      </div>
+
+      <!-- Profile Picture -->
+      <div>
+        <label for="profilePicture" class="block text-sm font-medium text-gray-700 mb-1">
+          Profile Picture
+        </label>
+        <input
+          type="file"
+          id="profilePicture"
+          name="profilePicture"
+          accept=".jpg,.jpeg,.png"
+          required
+          class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition cursor-pointer"
+        />
+        <p class="text-xs text-gray-400 mt-1">Accepted formats: .jpg, .jpeg, .png</p>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg py-2.5 text-sm transition-colors duration-200"
+      >
+        Register
+      </button>
+
+    </form>
+  </div>
+
+</body>
+</html>
